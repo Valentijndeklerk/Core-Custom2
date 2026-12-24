@@ -47,7 +47,6 @@ type Props = {
 const items = [
   { label: "Start Gcode", value: "start" },
   { label: "End Gcode", value: "end" },
-
 ]
 export default function ColorItem({ value, onChange, onClick }: Props) {
     const updateColor = (color: string) => {
