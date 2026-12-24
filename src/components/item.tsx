@@ -42,23 +42,24 @@ import { Input } from "./ui/input";
 type Props = {
     value: itemss;
     onChange: (value: itemss) => void;
+    onClick: () => void;
 };
 const items = [
   { label: "Start Gcode", value: "start" },
   { label: "End Gcode", value: "end" },
 
 ]
-export default function ColorItem({ value, onChange }: Props) {
+export default function ColorItem({ value, onChange, onClick }: Props) {
     const updateColor = (color: string) => {
         onChange({
             ...value,
             items: value.items.map((item) => ({
                 ...item,
-                type: item.type,
+                place: item.place,
                 fadeIn: item.fadeIn,
                 fadeOut: item.fadeOut,
                 delay: item.delay,
-                color: color,
+                color: color as string,
             })),
         });
     };
@@ -72,10 +73,14 @@ export default function ColorItem({ value, onChange }: Props) {
         </ItemContent>
         <ItemActions>
             <ColorPicker
-                onValueChange={(color) => updateColor(color.toString())}
-                className="w-full max-w-xs"
+                onValueChange={(value) => {
+                    const colorString = value.valueAsString;
+                    updateColor(colorString);
+                }}
+                value={value.items[0]?.color}
+                className="w-full"
                 defaultValue="#EB5E41"
-                format="rgba"
+                format="hsla"
                 positioning={{ placement: "bottom-start" }}
             >
                 <ColorPickerControl>
@@ -141,17 +146,17 @@ export default function ColorItem({ value, onChange }: Props) {
                 })}
                 placeholder="Delay" title="Delay"/>
             <Select
-                value={value.items[0]?.type}
-                onValueChange={(newType) => onChange({
+                value={value.items[0]?.place}
+                onValueChange={(newPlace) => onChange({
                     ...value,
                     items: value.items.map((item) => ({
                         ...item,
-                        type: newType as "start" | "end",
+                        place: newPlace as "starting" | "finished" | "printing" | "paused" | "resumed" | "cancelled",
                     })),
                 })}
             >
                 <SelectTrigger className="w-45">
-                    <SelectValue placeholder="Select a type" />
+                    <SelectValue placeholder="Select a place" />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
