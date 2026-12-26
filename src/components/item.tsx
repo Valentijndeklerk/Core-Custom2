@@ -9,7 +9,15 @@ import {
   ItemTitle,
 } from "@/components/ui/item"
 import { Button } from "./ui/button";
-import { Icon } from "lucide-react";
+import { FunctionSquare, Icon, Printer, StarCheck } from "lucide-react";
+ const places = [
+  { label: "Starting", value: "starting" },
+  { label: "Finished", value: "finished" },
+  { label: "Printing", value: "printing" },
+  { label: "Paused", value: "paused" },
+  { label: "Resumed", value: "resumed" },
+  { label: "Cancelled", value: "cancelled" },
+]
 import {
   ColorPicker,
   ColorPickerArea,
@@ -44,10 +52,7 @@ type Props = {
     onChange: (value: itemss) => void;
     onClick: () => void;
 };
-const items = [
-  { label: "Start Gcode", value: "start" },
-  { label: "End Gcode", value: "end" },
-]
+
 export default function ColorItem({ value, onChange, onClick }: Props) {
     const updateColor = (color: string) => {
         onChange({
@@ -64,13 +69,17 @@ export default function ColorItem({ value, onChange, onClick }: Props) {
     };
     
     return (
-    <Item className="w-fit" variant="outline">
-        <ItemMedia variant="icon">
+    <Item className="" variant="outline">
+        <ItemMedia variant="icon" >
+            <StarCheck/>
         </ItemMedia>
         <ItemContent>
-            <ItemDescription></ItemDescription>
+            <ItemDescription>{value.items[0]?.place} Color</ItemDescription>
         </ItemContent>
         <ItemActions>
+            <div>
+                <a className="text-accent-foreground p-4">Color</a>
+
             <ColorPicker
                 onValueChange={(value) => {
                     const colorString = value.valueAsString;
@@ -111,39 +120,10 @@ export default function ColorItem({ value, onChange, onClick }: Props) {
                 </ColorPickerView>
                 </ColorPickerContent>
             </ColorPicker>
-            <Input
-            type="number"
-                value={value.items[0]?.fadeIn}
-                onChange={(e) => onChange({
-                    ...value,
-                    items: value.items.map((item) => ({
-                        ...item,
-                        fadeIn: parseFloat(e.target.value),
-                    })),
-                })}
-                placeholder="Fade In" title="Fade In"/>
-            <Input
-            type="number"
-                value={value.items[0]?.fadeOut}
-                onChange={(e) => onChange({
-                    ...value,
-                    items: value.items.map((item) => ({
-                        ...item,
-                        fadeOut: parseFloat(e.target.value),
-                    })),
-                })}
-                placeholder="Fade Out" title="Fade Out"/>
-            <Input
-            type="number"
-                value={value.items[0]?.delay}
-                onChange={(e) => onChange({
-                    ...value,
-                    items: value.items.map((item) => ({
-                        ...item,
-                        delay: parseFloat(e.target.value),
-                    })),
-                })}
-                placeholder="Delay" title="Delay"/>
+            </div>
+            <div>
+                <a className="text-accent-foreground p-4">Place</a>
+
             <Select
                 value={value.items[0]?.place}
                 onValueChange={(newPlace) => onChange({
@@ -154,12 +134,12 @@ export default function ColorItem({ value, onChange, onClick }: Props) {
                     })),
                 })}
             >
-                <SelectTrigger className="w-45">
+                <SelectTrigger className="w-45" >
                     <SelectValue placeholder="Select a place" />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
-                        {items.map((item) => (
+                        {places.map((item) => (
                             <SelectItem key={item.value} value={item.value}>
                                 {item.label}
                             </SelectItem>
@@ -167,7 +147,7 @@ export default function ColorItem({ value, onChange, onClick }: Props) {
                     </SelectGroup>
                 </SelectContent>
             </Select>   
-            
+            </div>
         </ItemActions>
 
     </Item>

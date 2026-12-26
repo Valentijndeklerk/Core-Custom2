@@ -8,6 +8,7 @@ import {Separator} from "@/components/ui/separator";
 import {items} from "@/lib/genarator";
 import ColorItem from "@/components/item";
 import { Label } from "./ui/label";
+import {Preview} from "./preview";
 import {
   Select,
   SelectContent,
@@ -25,6 +26,7 @@ import {
 import {
   InputGroup, InputGroupAddon, InputGroupInput,
 } from "@/components/ui/input-group";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemFooter,ItemGroup, ItemHeader, ItemMedia, ItemSeparator, ItemTitle } from "./ui/item";
 export  function Generator() {
  const places = [
   { label: "Starting", value: "starting" },
@@ -57,29 +59,109 @@ export  function Generator() {
 
                 <CardTitle>Items</CardTitle>
                 <Button onClick={() => setPopup(true)}>Add Color</Button>
-                <CardAction className="flex flex-col gap-2">
-                    {file?.items.map((item, index) => (
-                        <ColorItem
-                        onClick={() => {
-                            alert("clicked");
+                <CardAction className="flex flex-col gap-2 w-full">
+                    <Item variant="outline">
+                        <ItemContent>
+                        <ItemTitle>Preparing</ItemTitle>
+                        <ItemDescription>
+                            Gets Used while Pre Heating
+                        </ItemDescription>
+                        </ItemContent>
+                        <ItemActions>
+                        <Button variant="outline" size="sm">
+                            Reset
+                        </Button>
+                        <ColorPicker
+                                        className="w-full"
+                                        defaultValue="#EB5E41"
+                                        format="hsla"
+                                        positioning={{ placement: "bottom-start" }}
+                                    >
 
-                        }}
-                        key={index} value={{items: [item]}} 
-                        onChange={(newValue) => {
-                            if (file) {
-                                const newItems = [...file.items];
-                                newItems[index] = newValue.items[0];
-                                setFile({items: newItems});
-                            }
-                        }} 
-                        
-                        />
-                    ))}
+                                        <ColorPickerControl>
+                                        <InputGroup>
+                                            <InputGroupAddon>
+                                            <ColorPickerTrigger title="Color" className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                                <ColorPickerSwatchPreview />
+                                            </ColorPickerTrigger>
+                                            </InputGroupAddon>
+                                            <ColorPickerInput asChild>
+                                            <InputGroupInput className="font-mono uppercase" />
+                                            </ColorPickerInput>
+                                        </InputGroup>
+                                        </ColorPickerControl>
+                                        <ColorPickerContent>
+                                        <ColorPickerArea>
+                                            <ColorPickerAreaThumb />
+                                        </ColorPickerArea>
+                                        <ColorPickerView format="hsla">
+                                            <div className="flex items-center gap-2">
+                                            <ColorPickerEyeDropperTrigger />
+                                            <div className="flex min-w-0 flex-1 flex-col gap-2">
+                                                <ColorPickerSlider channel="hue" />
+                                                <ColorPickerSlider channel="alpha">
+                                                <ColorPickerTransparencyGrid />
+                                                </ColorPickerSlider>
+                                            </div>
+                                            </div>
+                                        </ColorPickerView>
+                                        </ColorPickerContent>
+                        </ColorPicker>
+                        </ItemActions>
+                    </Item>
+                    <Item variant="outline">
+                        <ItemContent>
+                        <ItemTitle>Printing</ItemTitle>
+                        <ItemDescription>
+                            Printing Colour
+                        </ItemDescription>
+                        </ItemContent>
+                        <ItemActions>
+                        <Button variant="outline" size="sm">
+                            Reset
+                        </Button>
+                        <ColorPicker                                     
+                                        value={color}
+                                        className="w-full"
+                                        defaultValue="#EB5E41"
+                                        format="hsla"
+                                        positioning={{ placement: "bottom-start" }}
+                                    >
+
+                                        <ColorPickerControl>
+                                        <InputGroup>
+                                            <InputGroupAddon>
+                                            <ColorPickerTrigger title="Color" className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                                <ColorPickerSwatchPreview />
+                                            </ColorPickerTrigger>
+                                            </InputGroupAddon>
+                                            <ColorPickerInput asChild>
+                                            <InputGroupInput className="font-mono uppercase" />
+                                            </ColorPickerInput>
+                                        </InputGroup>
+                                        </ColorPickerControl>
+                                        <ColorPickerContent>
+                                        <ColorPickerArea>
+                                            <ColorPickerAreaThumb />
+                                        </ColorPickerArea>
+                                        <ColorPickerView format="hsla">
+                                            <div className="flex items-center gap-2">
+                                            <ColorPickerEyeDropperTrigger />
+                                            <div className="flex min-w-0 flex-1 flex-col gap-2">
+                                                <ColorPickerSlider channel="hue" />
+                                                <ColorPickerSlider channel="alpha">
+                                                <ColorPickerTransparencyGrid />
+                                                </ColorPickerSlider>
+                                            </div>
+                                            </div>
+                                        </ColorPickerView>
+                                        </ColorPickerContent>
+                        </ColorPicker>
+                        </ItemActions>
+                    </Item>
                 </CardAction>
             </Card>
-            <Card className="w-full h-full flex flex-col p-3">
-
-            </Card>
+            <Preview color={file?.items[0].color}></Preview>
         </Card>
         {popup && (
             <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
