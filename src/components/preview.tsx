@@ -9,7 +9,6 @@ import { Canvas } from "@react-three/fiber";
 interface PreviewProps {
     color: string;
 }
-
 export function Preview({ color }: PreviewProps) {
     const { scene } = useGLTF("/coreon.glb");
 
