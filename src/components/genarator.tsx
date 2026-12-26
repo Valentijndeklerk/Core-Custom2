@@ -8,7 +8,8 @@ import {Separator} from "@/components/ui/separator";
 import {items} from "@/lib/genarator";
 import ColorItem from "@/components/item";
 import { Label } from "./ui/label";
-import {Preview} from "./preview";
+import Preview from "./preview-wrapper";
+
 import {
   Select,
   SelectContent,

@@ -10,7 +10,7 @@ interface PreviewProps {
     color: string;
 }
 export function Preview({ color }: PreviewProps) {
-    const { scene } = useGLTF("/coreon.glb");
+    const { scene } = useGLTF("./coreon.glb");
 
     useEffect(() => {
         const led = scene.getObjectByName("node_0_mesh252") as THREE.Mesh
