@@ -73,6 +73,8 @@ export  function Generator() {
                             Reset
                         </Button>
                         <ColorPicker
+                                        onValueChange={(c)=>{setColor(c.valueAsString)}}
+                                        value={color}
                                         className="w-full"
                                         defaultValue="#EB5E41"
                                         format="hsla"
@@ -162,7 +164,7 @@ export  function Generator() {
                     </Item>
                 </CardAction>
             </Card>
-            <Preview color={file?.items[0].color}></Preview>
+            <Preview color={color}></Preview>
         </Card>
         {popup && (
             <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
