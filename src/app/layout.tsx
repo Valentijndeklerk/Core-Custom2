@@ -18,7 +18,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Core Custom",
-  description: "By Kazi Studios",
+  description: "Core Custom is the tool to custommise youre Prusa Core one(+) / Core one L(+) ",
+  openGraph: {
+    title: 'Core-Custom',
+    description: 'Core Custom is the tool to custommise youre Prusa Core one(+) / Core one L(+) ',
+    url: 'https://core-custom2-ybss.vercel.app/create',
+    siteName: 'My Site',
+    images: [{ url: 'https://core-custom2-ybss.vercel.app/preview.png' }]
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
